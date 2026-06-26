@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Australian artist Margaret Preston | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .reading-panel p strong {
+            font-weight: 700;
+            color: #0b2b3b;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header a {
+            font-weight: 700;
+            color: #1f5068;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+            color: #0f3b4f;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+        .instruction strong {
+            color: #0b3b4f;
+        }
+
+        .summary-input {
+            display: inline-block;
+            width: 120px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .summary-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44, 156, 110, 0.2);
+        }
+        .summary-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.5;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel,
+            .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="reading-panel">
+            <div class="brand-header">
+                <i class="fas fa-graduation-cap"></i>
+                <a href="https://www.facebook.com/nvtielts/" target="_blank">Nguyễn Văn Thắng - Academic Hub</a>
+            </div>
+            <h1>🎨 Australian artist Margaret Preston</h1>
+            <div class="passage-meta">
+                <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+                <span><i class="fas fa-question-circle"></i> Questions 1–13</span>
+            </div>
+
+            <p><strong>READING PASSAGE 1</strong></p>
+            <p><em>You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 on pages 2 and 3.</em></p>
+
+            <p><strong>Australian artist Margaret Preston</strong></p>
+
+            <p>Margaret Preston's vibrant paintings and prints of Australian flowers, animals and landscapes have delighted the Australian public since the early 1920s.</p>
+
+            <p>Margaret Preston was born Margaret Rose McPherson in Port Adelaide, South Australia in 1875, the daughter of David McPherson, a Scottish marine engineer and his wife Prudence Lyle. She and her sister were sent at first to a private school, but when family circumstances changed, her mother took the girls to Sydney where Margaret attended a public high school. She decided early in life to become an artist and took private art lessons. In 1888, she trained for several months with Sydney landscape painter William Lister, and in 1893 enrolled at the National Gallery of Victoria Art School, where she studied for just over four years.</p>
+
+            <p>In 1898, after her father died, Margaret returned to Adelaide to study and then teach at the Adelaide School of Design. Her early artwork was influenced by the German aesthetic tradition, in which subjects of the natural world were depicted in a true‑to‑life manner. Margaret's first visit to Europe in 1904, and her studies in Paris, France had little impact on this naturalism that dominated her work from this early period. However some eight years later, after returning to Paris, she began to recognise the decorative possibilities of art.</p>
+
+            <p>With the outbreak of the First World War, Margaret travelled to England, where she had exhibitions and continued her studies of art. She was a student of pottery, but at the same time developed her interest in various techniques of printmaking and design. In England's West Country, she taught basket weaving at a rehabilitation unit for servicemen. It was on board a boat returning to Australia that she met wealthy businessman William Preston, whom she married in 1919. Together Margaret and William settled in the Sydney harbourside suburb of Mosman. The most characteristic prints from her early years in Sydney are views of boats floating on Sydney Harbour and of houses clustered on foreshore hills. Although Sydney was their home, the couple travelled regularly, both overseas and within Australia.</p>
+
+            <p>Her first major showing in Australia was with her friend Thea Proctor, in exhibitions in Melbourne and Sydney in 1925. Many of Preston's prints were hand‑coloured in rich scarlet reds, blues and greens, and all of them were set in Chinese red lacquer frames. Harbour views were again prominent, but in comparison with earlier artworks, they were compact and busy, using striking contrasts of black and white combined with elaborate patterns and repetitions. Other prints from this period featured native flora. It was with these still‑life subjects that she convinced the public that Australian native flowers were equal in beauty to any exotic species.</p>
+
+            <p>From 1932 to 1939, Preston moved away from Sydney and lived with her husband at Berowra, on the upper reaches of the Hawkesbury River. The area was one of rugged natural beauty, and for the first time Preston found herself living in a home surrounded by bush. Prior to this, the native flowers that featured in her paintings and prints had been purchased from local florists; they now grew in abundance around her home. Preston's prints became larger, less complex and less reliant on the use of bright colours. Flowers were no longer arranged in vases, and Preston began to concentrate instead on flowers that were growing wild.</p>
+
+            <p>While living at Berowra, and undoubtedly prompted by the Aboriginal rock engravings found near her property, Preston also developed what was to be a lifelong interest in Aboriginal art. On returning to Sydney in 1939, she became a member of the Anthropological Society of New South Wales, and later visited many important Aboriginal sites throughout Australia. Preston believed that Aboriginal art provided the key to establishing a national body of art that reflected the vast and ancient continent of Australia. During the 1940s, symbols used by Aboriginal people, together with dried, burnt colours found in traditional Aboriginal paintings, became increasingly prominent in her prints. The artist's titles from this period frequently acknowledge her sources, and reveal the extent to which she drew inspiration from traditional Aboriginal art to create her own art.</p>
+
+            <p>It was in 1953, at the age of 78, that Preston produced her most significant prints. The exhibition at Macquarie Galleries in Sydney included 29 prints made using the ancient technique known as stencilling. Many of the artworks in the exhibition incorporated her fusion of Aboriginal and Chinese concepts. Preston had admired Chinese art since 1915, when she acquired the first of her many books on the subject, and she had visited China on two occasions. Chinese elements may be found in several of her earlier paintings. However, in her prints of the 1950s, Preston combined Chinese ideas with her understanding of the 'Dreamtime' creation stories of Aboriginal Australians. Preston did not let age alter her habit of working hard. As she got older, her love of painting, printmaking and travel continued. By the time of her death in 1963, when she was 88, she had produced over 400 paintings and prints. In a career spanning almost 60 years, she created a body of work that demonstrates her extraordinary originality and the intensity of her commitment to Australian art.</p>
+        </div>
+
+        <div class="quiz-panel">
+            <div class="score-area">
+                <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+                <span class="score-badge" id="scoreDisplay">0 / 13</span>
+                <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+            </div>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // Correct answers
+        const correctAnswers = {
+            q1: "TRUE",
+            q2: "NOT GIVEN",
+            q3: "FALSE",
+            q4: "NOT GIVEN",
+            q5: "FALSE",
+            q6: "FALSE",
+            q7: "TRUE",
+            q8: "symbols",
+            q9: "titles",
+            q10: "stencilling",
+            q11: "books",
+            q12: "travel",
+            q13: "400"
+        };
+
+        function isAnswerCorrect(qId, userVal) {
+            if (!userVal && userVal !== 0) return false;
+            if (qId === 'q13') {
+                const cleaned = userVal.toString().trim().toLowerCase();
+                return cleaned === "400" || cleaned === "400 paintings" || cleaned === "over 400";
+            }
+            const expected = correctAnswers[qId];
+            if (qId.startsWith('q') && (qId === 'q8' || qId === 'q9' || qId === 'q10' || qId === 'q11' || qId === 'q12')) {
+                return userVal.trim().toLowerCase() === expected.toLowerCase();
+            }
+            return userVal === expected;
+        }
+
+        function getExplanation(questionNum, qId, userVal, correctVal) {
+            const explanations = {
+                1: "The passage states: 'Her early artwork was influenced by the German aesthetic tradition, in which subjects of the natural world were depicted in a true‑to‑life manner.' 'True‑to‑life' means portrayed realistically, matching the statement.",
+                2: "The passage mentions that Margaret 'studied in Paris, France' but does NOT state that she attended a 'famous art college'. The specific institution is not named, nor is its reputation mentioned. Therefore, we cannot confirm this statement.",
+                3: "The passage clearly says: 'In England's West Country, she taught basket weaving at a rehabilitation unit for servicemen. It was on board a boat returning to Australia that she met wealthy businessman William Preston.' She met William on a boat, not at the rehabilitation unit.",
+                4: "The passage says Margaret and Thea Proctor exhibited together in 1925, but it does NOT mention whether they explored similar themes in their art. Their artistic content is not compared, so we cannot confirm this.",
+                5: "The passage states: 'Harbour views were again prominent, but in comparison with earlier artworks, they were compact and busy.' Being 'compact and busy' means more detailed and complex — the opposite of 'simpler'. So the statement is false.",
+                6: "The passage says: 'Preston's prints became larger, less complex and less reliant on the use of bright colours.' This directly contradicts the idea that the colours were 'very bright'. So the statement is false.",
+                7: "The passage states: 'Flowers were no longer arranged in vases, and Preston began to concentrate instead on flowers that were growing wild.' This means she painted them in their natural outdoor location, matching the statement.",
+                8: "The passage says: 'symbols used by Aboriginal people, together with dried, burnt colours found in traditional Aboriginal paintings, became increasingly prominent in her prints.' The missing word is 'symbols'.",
+                9: "The passage states: 'The artist's titles from this period frequently acknowledge her sources...' So she referred to Aboriginal sources in the 'titles' of her artworks.",
+                10: "The passage says: '29 prints made using the ancient technique known as stencilling.' The ancient method is 'stencilling'.",
+                11: "The passage states: 'Preston had admired Chinese art since 1915, when she acquired the first of her many books on the subject.' She was inspired by 'books' about Chinese art.",
+                12: "The passage says: 'As she got older, her love of painting, printmaking and travel continued.' So she remained interested in 'travel' and art.",
+                13: "The passage states: 'she had produced over 400 paintings and prints.' The number is '400'."
+            };
+            return explanations[questionNum] || "Refer to the passage for clarification.";
+        }
+
+        let userAnswers = {
+            q1: "",
+            q2: "",
+            q3: "",
+            q4: "",
+            q5: "",
+            q6: "",
+            q7: "",
+            q8: "",
+            q9: "",
+            q10: "",
+            q11: "",
+            q12: "",
+            q13: ""
+        };
+        let submitted = false;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            // True/False/Not Given (1-7)
+            let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 1–7</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in Reading Passage 1?<br><br>
+                In boxes <strong>1-7</strong> on your answer sheet, write:<br><br>
+                <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+                <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> &nbsp; if there is no information on this
+            </div>`;
+
+            const tfStatements = {
+                1: "Artists in the German aesthetic tradition portrayed nature realistically.",
+                2: "Margaret attended a famous art college in Paris.",
+                3: "Margaret met her husband William while teaching a craft at a rehabilitation unit.",
+                4: "Margaret Preston and Thea Proctor explored similar themes in their art.",
+                5: "Margaret's 1925 artworks of Sydney Harbour were simpler than her previous ones.",
+                6: "The colours in Margaret's Berowra prints were very bright.",
+                7: "When living in Berowra, Margaret painted flowers in their natural location."
+            };
+
+            for (let i = 1; i <= 7; i++) {
+                const selected = userAnswers[`q${i}`] || "";
+                tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+            }
+            tfHtml += `</div>`;
+
+            // Notes completion (8-13) with inline format
+            let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 8–13</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD AND/OR A NUMBER</strong> from the passage for each answer.<br><br>
+                Write your answers in boxes <strong>8-13</strong> on your answer sheet.
+            </div>
+            <div style="font-size:0.75rem; line-height:1.7;">
+
+                <p><strong>Margaret Preston's later life</strong></p>
+
+                <p><strong>Aboriginal influence</strong><br>
+                • interest in Aboriginal art was inspired by seeing rock engravings close to her Berowra home<br>
+                • incorporated <span class="summary-input"><input type="text" id="note-8" placeholder="8" ${submitted ? 'disabled' : ''} value="${userAnswers.q8}"></span> and colours from Aboriginal art in her own work<br>
+                • often referred to Aboriginal sources in the <span class="summary-input"><input type="text" id="note-9" placeholder="9" ${submitted ? 'disabled' : ''} value="${userAnswers.q9}"></span> she gave her artworks</p>
+
+                <p><strong>1953 exhibition</strong><br>
+                • very old method of <span class="summary-input"><input type="text" id="note-10" placeholder="10" ${submitted ? 'disabled' : ''} value="${userAnswers.q10}"></span> was used for some prints<br>
+                • was inspired by <span class="summary-input"><input type="text" id="note-11" placeholder="11" ${submitted ? 'disabled' : ''} value="${userAnswers.q11}"></span> about Chinese art that she had started collecting in 1915<br>
+                • combination of Chinese and Aboriginal elements</p>
+
+                <p><strong>Old age</strong><br>
+                • still interested in <span class="summary-input"><input type="text" id="note-12" placeholder="12" ${submitted ? 'disabled' : ''} value="${userAnswers.q12}"></span> and art<br>
+                • worked for nearly six decades making more than <span class="summary-input"><input type="text" id="note-13" placeholder="13" ${submitted ? 'disabled' : ''} value="${userAnswers.q13}"></span> artworks<br>
+                • dedication to Australian art and the originality of her work is seen in Preston's long career</p>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+
+            container.innerHTML = tfHtml + notesHtml +
+                `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+            if (!submitted) {
+                // Bind note inputs (8-13)
+                for (let i = 8; i <= 13; i++) {
+                    const inp = document.getElementById(`note-${i}`);
+                    if (inp) {
+                        inp.addEventListener('input', (e) => {
+                            userAnswers[`q${i}`] = e.target.value.trim();
+                        });
+                    }
+                }
+                // Bind TF radio buttons (1-7)
+                for (let i = 1; i <= 7; i++) {
+                    const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                    radios.forEach(r => {
+                        r.addEventListener('change', (e) => {
+                            if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                        });
+                    });
+                }
+                const submitBtn = document.getElementById('submitQuizBtn');
+                if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+            } else {
+                evaluateQuiz();
+            }
+        }
+
+        function evaluateQuiz() {
+            submitted = true;
+            let score = 0;
+            for (let i = 1; i <= 13; i++) {
+                if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+            }
+
+            // Show explanations for TF (1-7)
+            for (let i = 1; i <= 7; i++) {
+                const expDiv = document.getElementById(`exp-${i}`);
+                if (expDiv) {
+                    const userVal = userAnswers[`q${i}`] || "(not selected)";
+                    const correct = correctAnswers[`q${i}`];
+                    const isCor = (userAnswers[`q${i}`] === correct);
+                    expDiv.innerHTML =
+                        `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} &nbsp;|&nbsp; Correct: ${correct}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, `q${i}`, userVal, correct)}`;
+                    expDiv.classList.add('show');
+                }
+            }
+
+            // Show explanations for notes (8-13)
+            let notesExpl = `<strong>📝 Notes (8-13) results:</strong><br>`;
+            for (let i = 8; i <= 13; i++) {
+                const qid = `q${i}`;
+                const userVal = userAnswers[qid] || "(blank)";
+                let correctDisplay = correctAnswers[qid];
+                if (qid === 'q13') correctDisplay = "400 (or over 400)";
+                const ok = isAnswerCorrect(qid, userAnswers[qid]);
+                notesExpl +=
+                    `<div>${i}. Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Expected: ${correctDisplay})</div>`;
+                notesExpl += `<div class="word-detail">💡 ${getExplanation(i, qid, userVal, correctAnswers[qid])}</div>`;
+            }
+            const notesExpDiv = document.getElementById('exp-notes');
+            if (notesExpDiv) {
+                notesExpDiv.innerHTML = notesExpl;
+                notesExpDiv.classList.add('show');
+            }
+
+            document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+            // Disable all inputs & buttons except reset
+            document.querySelectorAll('input, button').forEach(el => {
+                if (el.id !== 'resetQuizBtn') el.disabled = true;
+            });
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.disabled = true;
+        }
+
+        function resetAll() {
+            submitted = false;
+            userAnswers = {
+                q1: "",
+                q2: "",
+                q3: "",
+                q4: "",
+                q5: "",
+                q6: "",
+                q7: "",
+                q8: "",
+                q9: "",
+                q10: "",
+                q11: "",
+                q12: "",
+                q13: ""
+            };
+            renderQuiz();
+            document.getElementById('scoreDisplay').innerText = "0 / 13";
+        }
+
+        document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+        renderQuiz();
+    </script>
+</body>
+</html>
